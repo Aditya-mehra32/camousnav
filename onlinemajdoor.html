@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Mazdoor</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      /* gradient background */
+      background: linear-gradient(135deg, #4facfe, #00f2fe, #ff6ec4, #7873f5);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      color: #222;
+    }
+
+    /* Gradient animation */
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .screen {
+      display: none;
+      height: 100vh;
+      width: 100%;
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .active { display: flex; }
+
+    .logo {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+    .subtitle {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      color: #f1f1f1;
+    }
+
+    .btn {
+      padding: 15px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0px 6px 15px rgba(0,0,0,0.25);
+    }
+    .btn-blue { background: #2196F3; color: white; }
+    .btn-green { background: #4CAF50; color: white; }
+    .btn-red { background: #f44336; color: white; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: bold;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    }
+    .card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    h2 { margin-bottom: 20px; color: #fff; }
+    p { color: #f1f1f1; }
+  </style>
+</head>
+<body>
+
+  <!-- Splash Screen -->
+  <div id="splash" class="screen active">
+    <alt="Logo" style="border-radius:50%; margin-bottom:15px;">
+    <div class="logo">Online Mazdoor</div>
+    <div class="subtitle">Hire All Services From Your Home</div>
+    <button class="btn btn-blue" onclick="showScreen('home')">Continue</button>
+  </div>
+
+  <!-- Home Screen -->
+  <div id="home" class="screen">
+    <h2>Welcome to Online Mazdoor</h2>
+    <button class="btn btn-red" onclick="showScreen('earn')">Earn by Watching</button>
+    <button class="btn btn-green" onclick="showScreen('category')">Hire Mazdoor</button>
+    <button class="btn btn-blue" onclick="showScreen('profile')">Edit Profile</button>
+  </div>
+
+  <!-- Category Screen -->
+  <div id="category" class="screen">
+    <h2>Select Category</h2>
+    <div class="grid">
+      <div class="card" onclick="showScreen('options')">
+        <img src="https://via.placeholder.com/100" alt="Plumber"> Plumber
+      </div>
+      <div class="card" onclick="showScreen('options')">
+        <img  src="https://via.placeholder.com/100" alt="Electrician"> Electrician
+      </div>
+      <div class="card" onclick="showScreen('options')">
+        <img src="https://via.placeholder.com/100" alt="Welder"> Welder
+      </div>
+      <div class="card" onclick="showScreen('options')">
+        <img src="https://via.placeholder.com/100" alt="Tile Mason"> Tile Mason
+      </div>
+      <div class="card" onclick="showScreen('options')">
+        <img src="https://via.placeholder.com/100" alt="Painter"> Painter
+      </div>
+      <div class="card" onclick="showScreen('options')">
+        <img src="https://via.placeholder.com/100" alt="AC Installation"> AC Installation
+      </div>
+      <div class="card" onclick="showScreen('options')">
+        <img src="https://via.placeholder.com/100" alt="Carpenter"> Carpenter
+      </div>
+      <div class="card" onclick="showScreen('options')">
+        <img src="https://via.placeholder.com/100" alt="App Developer"> App Developer
+      </div>
+      <div class="card" onclick="showScreen('options')">
+        <img src="https://via.placeholder.com/100" alt="Software Developer"> Software Developer
+      </div>
+    </div>
+    <button class="btn btn-blue" onclick="showScreen('home')">Back</button>
+  </div>
+
+  <!-- Options Screen -->
+  <div id="options" class="screen">
+    <h2>Choose an Option</h2>
+    <button class="btn btn-blue" onclick="alert('Finding Mazdoor Near You...')">Find Mazdoor Near You</button>
+    <button class="btn btn-green" onclick="alert('Company Will Contact You Soon...')">Direct Contact Company</button>
+    <button class="btn btn-red" onclick="showScreen('category')">Back</button>
+  </div>
+
+  <!-- Earn Screen -->
+  <div id="earn" class="screen">
+    <h2>Earn By Watching</h2>
+    <p>Watch Ads and Earn Rewards.</p>
+    <button class="btn btn-blue" onclick="showScreen('home')">Back</button>
+  </div>
+
+  <!-- Profile Screen -->
+  <div id="profile" class="screen">
+    <h2>Edit Profile</h2>
+    <img src="https://via.placeholder.com/120" alt="Profile" style="border-radius:50%; margin:15px 0;">
+    <p>Profile edit form here...</p>
+    <button class="btn btn-blue" onclick="showScreen('home')">Back</button>
+  </div>
+
+  <script>
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
